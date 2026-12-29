@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SO-ARM100 web sim</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="viewport" aria-label="MuJoCo arm viewport"></main>
+      <aside id="panel">
+        <header class="panel-head">
+          <h1>SO&#8209;ARM100 <span>web sim</span></h1>
+          <p class="sub">MuJoCo WASM &middot; three.js &middot; the AM&#8209;ARM200 geometry</p>
+        </header>
+
+        <label class="arm-picker">
+          <span>Arm model</span>
+          <select id="arm">
+            <option value="so100">SO-ARM100 &middot; AM-ARM200 geometry</option>
+            <option value="so101">SO-ARM101</option>
+          </select>
+        </label>
+
+        <div id="joints"></div>
+
+        <div class="actions">
+          <button id="home" type="button">Home</button>
+          <button id="zero" type="button">Zero</button>
+        </div>
+
+        <p id="status" role="status">booting&hellip;</p>
+      </aside>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

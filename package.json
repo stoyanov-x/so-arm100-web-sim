@@ -1,0 +1,21 @@
+{
+  "name": "so-arm100-web-sim",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser MuJoCo simulator for the SO-ARM100 (AM-ARM200 geometry) and SO-ARM101 — a SO-ARM adaptation of the Seeed reBot browser sim.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "^4.2.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^6.3.5"
+  }
+}
