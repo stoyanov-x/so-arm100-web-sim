@@ -1,7 +1,7 @@
 # so-arm100-web-sim
 
-A browser MuJoCo simulator for the **SO-ARM100** (the geometry the AM-ARM200
-uses) and its successor the **SO-ARM101** — six joint sliders, live physics, and
+A browser MuJoCo simulator for the **SO-ARM100** and its successor the **SO-ARM101**
+(AM-ARM200 is a different 6+1 DoF arm — its model would come from its own URDF) — six joint sliders, live physics, and
 a switcher to compare the two menagerie models.
 
 It is the SO-ARM adaptation of the Seeed **reBot** browser sim: same stack

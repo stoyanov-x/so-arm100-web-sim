@@ -9,9 +9,9 @@ SO-ARM100 / SO-ARM101 models.
 - Upstream sim 2: [`Yang-Ci/ReBot_Arm_DigitalTwin_DM`](https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM) — B601-DM (Damiao motors)
 - Geometry: [`google-deepmind/mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie) → `trs_so_arm100`, `robotstudio_so101`
 
-> **AM-ARM200** reuses the SO-ARM100 kinematic chain (the knowledge base's arm
-> table: *AM-ARM200 — the pair, ~1 kg, self-printed 380*), so `trs_so_arm100`
-> is its geometry stand-in. There is no published AM-ARM200 MJCF.
+> **AM-ARM200 is a different arm** (6+1 DoF, 1 kg, 52 cm reach, 4×STS3215 +
+> 3×STS3095; `liyiteng/AM-ARM` ships a URDF) — not SO-ARM100 geometry. This sim
+> is the SO-ARM100 / SO-ARM101; an AM-ARM200 scene would start from that URDF.
 
 ---
 
