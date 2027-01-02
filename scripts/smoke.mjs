@@ -7,7 +7,7 @@ import loadMujoco from '@mujoco/mujoco';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const models = path.join(root, 'public', 'models');
-const ARMS = ['so100', 'so101'];
+const ARMS = ['arm200', 'so100', 'so101'];
 
 const mujoco = await loadMujoco();
 

@@ -2,16 +2,20 @@
 
 This repo is the SO-ARM adaptation of the Seeed **reBot** simulation projects.
 It is not a copy of upstream: it keeps the same browser stack and the same
-loading/render approach, and swaps the arm geometry for the menagerie
-SO-ARM100 / SO-ARM101 models.
+loading/render approach, and swaps the arm geometry. The primary model is now
+the **AM-ARM200** (6+1 DoF, from the `liyiteng/AM-ARM` URDF); the menagerie
+SO-ARM100 / SO-ARM101 models are kept alongside for comparison.
 
 - Upstream sim 1: [`Yang-Ci/reBot_RS_Sim`](https://github.com/Yang-Ci/reBot_RS_Sim) — B601-RS (RobStride motors)
 - Upstream sim 2: [`Yang-Ci/ReBot_Arm_DigitalTwin_DM`](https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM) — B601-DM (Damiao motors)
-- Geometry: [`google-deepmind/mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie) → `trs_so_arm100`, `robotstudio_so101`
+- Geometry: [`liyiteng/AM-ARM`](https://github.com/liyiteng/AM-ARM) → `am-arm200pro` URDF (the AM-ARM200); [`google-deepmind/mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie) → `trs_so_arm100`, `robotstudio_so101`
 
 > **AM-ARM200 is a different arm** (6+1 DoF, 1 kg, 52 cm reach, 4×STS3215 +
-> 3×STS3095; `liyiteng/AM-ARM` ships a URDF) — not SO-ARM100 geometry. This sim
-> is the SO-ARM100 / SO-ARM101; an AM-ARM200 scene would start from that URDF.
+> 3×STS3095) — not SO-ARM100 geometry. The SO arms are 5+1 DoF with different
+> servos. This sim's default `arm200` model comes from the `liyiteng/AM-ARM`
+> URDF; see `public/models/arm200/am_arm200.xml` for the two deviations from
+> the raw URDF (base +90° about Z, and a finger hinge in place of the linkage
+> servo axis).
 
 ---
 

@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<!-- AM-ARM200 (liyiteng/AM-ARM, am-arm200pro URDF) converted to MuJoCo.
+     Joint axes and link orientations follow the URDF (cross-checked against
+     urdf2mjcf). Two deliberate deviations from the raw URDF:
+
+     - base_link is rotated +90 deg about Z (quat 0.707107 0 0 0.707107) so the
+       arm reaches along +X; the URDF has it along -Y.
+
+     - The gripper. The URDF's `left_gripper` joint is the SERVO axis, which lies
+       parallel to the finger (the real AM-ARM200 drives the jaw through a
+       4-bar linkage the URDF does not model). Driving that axis directly just
+       spins the finger. Here joint7 is instead the finger hinge: gripper_right
+       keeps the URDF rpy orientation (quat 0 0 0.707107 -0.707107) and joint7
+       rotates about +X so the two prongs pinch. joint7 = 0 is open, ~-0.8 rad
+       is closed (measured from the meshes).
+
+     This is the position-actuator variant for the minimal web sim: actuators
+     are named after the joints so the page can command them directly.
+-->
+<mujoco model="am_arm200">
+  <compiler angle="radian" meshdir="assets/"/>
+  <option cone="elliptic" impratio="10"/>
+  <asset>
+    <material name="grey" rgba="0.75 0.75 0.75 1"/>
+    <material name="dark" rgba="0.15 0.15 0.15 1"/>
+    <mesh name="left_Base" file="left_Base.STL"/>
+    <mesh name="left_Rotation_Pitch" file="left_Rotation_Pitch.STL"/>
+    <mesh name="left_Upper_Arm" file="left_Upper_Arm.STL"/>
+    <mesh name="left_Lower_Arm" file="left_Lower_Arm.STL"/>
+    <mesh name="left_Wrist_Pitch_Roll" file="left_Wrist_Pitch_Roll.STL"/>
+    <mesh name="left_wrist_yaw" file="left_wrist_yaw.STL"/>
+    <mesh name="left_Fixed_Jaw" file="left_Fixed_Jaw.STL"/>
+    <mesh name="left_Moving_Jaw" file="left_Moving_Jaw.STL"/>
+  </asset>
+  <default>
+    <joint frictionloss="0.1" armature="0.1"/>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" density="0" group="2" material="grey"/>
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" material="grey"/>
+    </default>
+  </default>
+  <worldbody>
+    <body name="base_link" quat="0.707107 0 0 0.707107">
+      <geom type="mesh" mesh="left_Base" class="visual"/>
+      <geom type="mesh" mesh="left_Base" class="collision"/>
+      <inertial pos="0 0 0" mass="0.337097990349248" diaginertia="0.000303853452182546 0.000403928168295908 0.000562018961870091"/>
+      <body name="link1" pos="0 0 0.062556" quat="1 0 0 0">
+        <joint name="joint1" axis="0 0 -1" range="-3.14 3.14"/>
+        <geom type="mesh" mesh="left_Rotation_Pitch" class="visual"/>
+        <geom type="mesh" mesh="left_Rotation_Pitch" class="collision"/>
+        <inertial pos="0 0 0" mass="0.0317343546239167" diaginertia="1.17593989685845E-05 1.07148546551247E-05 1.10186525393721E-05"/>
+        <body name="link2" pos="0 -0.029035 0.058223" quat="0.707105 0 0.707108 0">
+          <joint name="joint2" axis="0 0 -1" range="-3.14 3.14"/>
+          <geom type="mesh" mesh="left_Upper_Arm" class="visual"/>
+          <geom type="mesh" mesh="left_Upper_Arm" class="collision"/>
+          <inertial pos="0 0 0" mass="0.26488994104406" diaginertia="0.000669893079441904 0.000223738977833996 0.000502976167412308"/>
+          <body name="link3" pos="-0.0411707 0.128514 0" quat="1 0 0 0">
+            <joint name="joint3" axis="0 0 -1" range="-3.14 3.14"/>
+            <geom type="mesh" mesh="left_Lower_Arm" class="visual"/>
+            <geom type="mesh" mesh="left_Lower_Arm" class="collision"/>
+            <inertial pos="0 0 0" mass="0.270278659255739" diaginertia="0.000836242352707801 0.000207983856957914 0.000676986981489906"/>
+            <body name="link4" pos="0.0032047 -0.198428 0" quat="1 0 0 0">
+              <joint name="joint4" axis="0 0 1" range="-3.14 3.14"/>
+              <geom type="mesh" mesh="left_Wrist_Pitch_Roll" class="visual"/>
+              <geom type="mesh" mesh="left_Wrist_Pitch_Roll" class="collision"/>
+              <inertial pos="0 0 0" mass="0.0304496388844339" diaginertia="1.45088548152824E-05 1.12953091793792E-05 8.22489621686965E-06"/>
+              <body name="link5" pos="-0.000915705 -0.0281295 -0.00096638" quat="2.68635e-08 0.707107 2.68635e-08 -0.707107">
+                <joint name="joint5" axis="0 0 -1" range="-3.14 3.14"/>
+                <geom type="mesh" mesh="left_wrist_yaw" class="visual"/>
+                <geom type="mesh" mesh="left_wrist_yaw" class="collision"/>
+                <inertial pos="0 0 0" mass="0.105279930567343" diaginertia="7.40447530125397E-05 7.09874436497997E-05 4.53356638498229E-05"/>
+                <body name="gripper_left" pos="0 0.0609927 -0.0242385" quat="0.707107 -0.707107 0 0">
+                  <joint name="joint6" axis="0 0 1" range="-3.14 3.14"/>
+                  <geom type="mesh" mesh="left_Fixed_Jaw" class="visual"/>
+                  <geom type="mesh" mesh="left_Fixed_Jaw" class="collision"/>
+                  <inertial pos="0 0 0" mass="0.0820209259289823" diaginertia="5.46968854593741E-05 5.64802134373342E-05 3.02312706629824E-05"/>
+                  <body name="gripper_end" pos="0 -0.05 0"><inertial pos="0 0 0" mass="0.0001" diaginertia="1e-8 1e-8 1e-8"/></body>
+                  <body name="gripper_right" pos="0.0202144 0.00330632 0.0216142" quat="0 0 0.707107 -0.707107">
+                    <joint name="joint7" axis="1 0 0" range="-3.14 3.14"/>
+                    <geom type="mesh" mesh="left_Moving_Jaw" class="visual"/>
+                    <geom type="mesh" mesh="left_Moving_Jaw" class="collision"/>
+                    <inertial pos="0 0 0" mass="0.0288040630212379" diaginertia="2.05481922687796E-05 5.96002371208446E-06 1.58458054447954E-05"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="joint1" joint="joint1" inheritrange="1" kp="80" dampratio="1" forcerange="-9 9"/>
+    <position name="joint2" joint="joint2" inheritrange="1" kp="90" dampratio="1" forcerange="-9 9"/>
+    <position name="joint3" joint="joint3" inheritrange="1" kp="90" dampratio="1" forcerange="-9 9"/>
+    <position name="joint4" joint="joint4" inheritrange="1" kp="50" dampratio="1" forcerange="-3.5 3.5"/>
+    <position name="joint5" joint="joint5" inheritrange="1" kp="35" dampratio="1" forcerange="-3.5 3.5"/>
+    <position name="joint6" joint="joint6" inheritrange="1" kp="30" dampratio="1" forcerange="-3.5 3.5"/>
+    <position name="joint7" joint="joint7" inheritrange="1" kp="18" dampratio="1" forcerange="-3.5 3.5"/>
+  </actuator>
+  <contact>
+    <exclude body1="base_link" body2="link1"/>
+  </contact>
+</mujoco>

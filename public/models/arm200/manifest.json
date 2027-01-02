@@ -1,0 +1,14 @@
+{
+  "xml": "am_arm200.xml",
+  "files": [
+    "am_arm200.xml",
+    "assets/left_Base.STL",
+    "assets/left_Rotation_Pitch.STL",
+    "assets/left_Upper_Arm.STL",
+    "assets/left_Lower_Arm.STL",
+    "assets/left_Wrist_Pitch_Roll.STL",
+    "assets/left_wrist_yaw.STL",
+    "assets/left_Fixed_Jaw.STL",
+    "assets/left_Moving_Jaw.STL"
+  ]
+}

@@ -3,10 +3,27 @@
 // menagerie MJCF; `reBot` records the joint this one replaces in the upstream
 // Seeed reBot apps (see FORK.md).
 export const ARMS = {
+  arm200: {
+    id: 'arm200',
+    label: 'AM-ARM200',
+    sublabel: '6+1 DoF · 52 cm · STS3095/STS3215',
+    note: 'liyiteng/AM-ARM am-arm200pro URDF · Apache-2.0',
+    joints: [
+      { name: 'joint1', role: 'shoulder pan', reBot: 'joint1', min: -3.14, max: 3.14, home: 0, kind: 'arm' },
+      { name: 'joint2', role: 'shoulder lift', reBot: 'joint2', min: -3.14, max: 3.14, home: -0.8, kind: 'arm' },
+      { name: 'joint3', role: 'elbow flex', reBot: 'joint3', min: -3.14, max: 3.14, home: 1.0, kind: 'arm' },
+      { name: 'joint4', role: 'wrist flex', reBot: 'joint4', min: -3.14, max: 3.14, home: 0.4, kind: 'arm' },
+      { name: 'joint5', role: 'wrist yaw', reBot: 'joint5', min: -3.14, max: 3.14, home: 0, kind: 'arm' },
+      { name: 'joint6', role: 'wrist roll', reBot: 'joint6', min: -3.14, max: 3.14, home: 0, kind: 'arm' },
+      { name: 'joint7', role: 'gripper jaw', reBot: 'joint7', min: -0.8, max: 0.5, home: 0, kind: 'gripper' }
+    ],
+    // neutral pose: arm forward, wrist angled down toward the work area
+    home: { joint1: 0, joint2: -0.8, joint3: 1.0, joint4: 0.4, joint5: 0, joint6: 0, joint7: 0 }
+  },
   so100: {
     id: 'so100',
     label: 'SO-ARM100',
-    sublabel: 'the AM-ARM200 geometry',
+    sublabel: 'the LeRobot entry arm',
     note: 'menagerie: trs_so_arm100 · Apache-2.0',
     joints: [
       { name: 'Rotation', role: 'shoulder pan', reBot: 'joint1', min: -1.92, max: 1.92, home: 0, kind: 'arm' },
@@ -38,4 +55,4 @@ export const ARMS = {
 };
 
 export const ARM_IDS = Object.keys(ARMS);
-export const DEFAULT_ARM = 'so100';
+export const DEFAULT_ARM = 'arm200';

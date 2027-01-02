@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SO-ARM100 web sim</title>
+    <title>AM-ARM200 web sim</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
@@ -12,15 +12,16 @@
       <main id="viewport" aria-label="MuJoCo arm viewport"></main>
       <aside id="panel">
         <header class="panel-head">
-          <h1>SO&#8209;ARM100 <span>web sim</span></h1>
-          <p class="sub">MuJoCo WASM &middot; three.js &middot; the AM&#8209;ARM200 geometry</p>
+          <h1>AM&#8209;ARM200 <span>web sim</span></h1>
+          <p class="sub">MuJoCo WASM &middot; three.js &middot; the liyiteng/AM-ARM geometry</p>
         </header>
 
         <label class="arm-picker">
           <span>Arm model</span>
           <select id="arm">
-            <option value="so100">SO-ARM100 &middot; AM-ARM200 geometry</option>
-            <option value="so101">SO-ARM101</option>
+            <option value="arm200">AM-ARM200 &middot; 6+1 DoF</option>
+            <option value="so100">SO-ARM100 &middot; 5+1 DoF</option>
+            <option value="so101">SO-ARM101 &middot; 5+1 DoF</option>
           </select>
         </label>
 
